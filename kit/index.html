@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B2B 화면설계 키트</title>
+<meta name="description" content="요구사항, 공통 정책, 화면 설계, 테스트를 ID로 잇는 B2B 업무시스템 화면설계 키트. 화면설계서 PPT, 테스트 케이스 엑셀, 화면 상태 체크리스트, AI 자동화 팩.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="uxlab-studio">
+<meta property="og:title" content="B2B 화면설계 키트 - 화면설계서, 빠짐없이 같은 품질로">
+<meta property="og:description" content="25년 차 UI/UX 기획자의 화면설계서 양식과 점검 기준. 요구사항부터 테스트까지 ID로 연결합니다.">
+<meta property="og:url" content="https://uxlab-studio.github.io/kit/">
+<meta property="og:image" content="https://uxlab-studio.github.io/kit/img/screen.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://uxlab-studio.github.io/kit/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a1a1a'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --primary:#1a1a1a; --secondary:#5f5f5f; --tertiary:#8a8a8a;
+  --point:#2f4fbf; --line:#e3e3e3; --surface:#f5f5f5; --bg:#ffffff; --inverse:#ffffff;
+  --radius:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --primary:#ececec; --secondary:#b0b0b0; --tertiary:#808080;
+    --point:#8fa6f5; --line:#333; --surface:#1c1c1c; --bg:#121212; --inverse:#121212;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--primary);font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:15px;line-height:1.7;word-break:keep-all}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.icon{width:20px;height:20px;flex:none;color:var(--primary)}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+nav .brand{font-weight:700;text-decoration:none;font-size:15px}
+nav .links{display:flex;gap:20px;font-size:13px}
+nav .links a{text-decoration:none;color:var(--secondary)}
+nav .links a[aria-current]{color:var(--primary);font-weight:600}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:var(--radius);font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--primary)}
+.btn.primary{background:var(--primary);color:var(--inverse)}
+.btn.ghost{background:transparent;color:var(--primary)}
+.btn:focus-visible{outline:2px solid var(--point);outline-offset:3px}
+/* hero */
+.hero{padding:72px 0 56px;display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center}
+.eyebrow{font-size:12px;letter-spacing:.1em;color:var(--secondary);font-weight:600}
+h1{font-size:44px;line-height:1.25;margin:12px 0 18px;letter-spacing:-.02em}
+.lead{font-size:16px;color:var(--secondary);margin:0 0 28px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.shot{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface);box-shadow:0 12px 32px rgba(0,0,0,.08)}
+.shot img{display:block;width:100%;height:auto}
+/* sections */
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{font-size:28px;line-height:1.35;margin:0 0 10px;letter-spacing:-.01em}
+.sub{color:var(--secondary);margin:0 0 32px;max-width:720px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:var(--bg)}
+.card h3{font-size:16px;margin:12px 0 6px}
+.card p{margin:0;color:var(--secondary);font-size:14px}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:relative}
+.step{border:1px solid var(--line);border-radius:var(--radius);padding:20px;background:var(--surface);position:relative}
+.step:not(:last-child)::after{content:"";position:absolute;right:-22px;top:50%;width:16px;height:2px;background:var(--tertiary)}
+.step .id{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--secondary)}
+.step h3{margin:6px 0 4px;font-size:16px}
+.step p{margin:0;font-size:13px;color:var(--secondary)}
+.check{margin-top:24px;padding:18px 20px;border-left:3px solid var(--primary);background:var(--surface);font-size:14px}
+/* inside */
+.items{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.item{display:flex;gap:14px;padding:18px;border:1px solid var(--line);border-radius:var(--radius)}
+.item strong{display:block;font-size:15px}
+.item span{font-size:13px;color:var(--secondary)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border:1px solid var(--primary);border-radius:20px;margin-left:6px;font-weight:600;vertical-align:1px}
+/* gallery */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{font:inherit;font-size:13px;padding:8px 14px;border:1px solid var(--line);border-radius:20px;background:var(--bg);color:var(--primary);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--primary);color:var(--inverse);border-color:var(--primary)}
+.tabs button:focus-visible{outline:2px solid var(--point);outline-offset:2px}
+.panel figcaption{font-size:13px;color:var(--secondary);margin-top:10px}
+.panel figure{margin:0}
+/* compare */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:14px 12px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--secondary);font-weight:600}
+td.c{text-align:center;width:120px}
+.yes{display:inline-block;width:18px;height:18px;vertical-align:-3px}
+.no{color:var(--tertiary)}
+thead th.plan{text-align:center;color:var(--primary);font-size:15px}
+.price{font-size:12px;color:var(--secondary);font-weight:400;display:block}
+/* who, faq */
+.who{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--secondary);font-weight:400}
+details[open] summary::after{content:"-"}
+details p{margin:10px 0 0;color:var(--secondary);font-size:14px}
+.final{text-align:center;padding:72px 0}
+.final p{color:var(--secondary)}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:12px;color:var(--secondary)}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;padding:44px 0 36px;gap:28px}
+  h1{font-size:32px}
+  .grid3,.items,.who{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr 1fr;gap:16px}
+  .step:not(:last-child)::after{display:none}
+  section{padding:48px 0}
+  td.c{width:72px}
+  nav .links{gap:14px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-doc" viewBox="0 0 20 20"><path d="M5 2.5h7l3 3v12H5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 9h5M8 12h5M8 15h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-link" viewBox="0 0 20 20"><path d="M8.5 11.5l3-3M7 9l-2 2a2.8 2.8 0 004 4l2-2M13 11l2-2a2.8 2.8 0 00-4-4L9 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 20 20"><rect x="6" y="6" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 13V4.5A1.5 1.5 0 014.5 3H13" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 20 20"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-slide" viewBox="0 0 20 20"><rect x="2.5" y="4" width="15" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 17h6M10 14v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-sheet" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 8h14M3 12.5h14M8 3v14" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 20 20"><path d="M8 5h9M8 10h9M8 15h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M3 5l1 1 2-2M3 10l1 1 2-2M3 15l1 1 2-2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 20 20"><path d="M11 2L4 11h5l-1 7 7-9h-5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-book" viewBox="0 0 20 20"><path d="M3 4.5A1.5 1.5 0 014.5 3H10v14H4.5A1.5 1.5 0 013 15.5zM10 3h5.5A1.5 1.5 0 0117 4.5v11a1.5 1.5 0 01-1.5 1.5H10" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="../">uxlab-studio</a>
+    <div class="links">
+      <a href="../">상태 체크리스트</a>
+      <a href="./" aria-current="page">화면설계 키트</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">B2B 화면설계 키트 v1.0</div>
+      <h1>화면설계서,<br>빠짐없이 같은 품질로</h1>
+      <p class="lead">25년 차 UI/UX 기획자가 금융, 이커머스, B2B 업무시스템 프로젝트에서 써 온 화면설계서 양식과 점검 기준입니다. 요구사항부터 테스트까지 ID로 이어서, 빠진 화면과 빠진 상태가 바로 보이게 만듭니다.</p>
+      <div class="ctas">
+        <a class="btn primary" href="#inside">키트 구성 보기 <svg class="icon" style="color:inherit"><use href="#i-arrow"/></svg></a>
+        <a class="btn ghost" href="../">무료 체크리스트 먼저 써 보기</a>
+      </div>
+    </div>
+    <div class="shot"><img src="img/screen.jpg" alt="화면설계서 화면 장표 예시: 와이어프레임과 번호 설명" width="1400" height="787"></div>
+  </div>
+
+  <section aria-labelledby="pain">
+    <h2 id="pain">화면설계서가 흔들리는 세 가지 이유</h2>
+    <p class="sub">문서를 잘 쓰는 사람도 일정에 쫓기면 같은 곳에서 놓칩니다. 키트는 그 세 곳을 구조로 막습니다.</p>
+    <div class="grid3">
+      <div class="card"><svg class="icon"><use href="#i-doc"/></svg><h3>정상 화면만 그려진 설계서</h3><p>데이터 없음, 권한 없음, 일괄 처리 실패, 수정 충돌 같은 예외 상태가 "공통 정책 참고" 한 줄로 넘어갑니다. 결국 개발자가 임의로 정하거나 오픈 후 문의로 돌아옵니다.</p></div>
+      <div class="card"><svg class="icon"><use href="#i-link"/></svg><h3>따로 노는 요구사항, 화면, 테스트</h3><p>요구사항이 어느 화면에 반영됐는지, 테스트는 있는지 사람이 매번 대조해야 합니다. 변경이 생기면 대조는 더 어려워집니다.</p></div>
+      <div class="card"><svg class="icon"><use href="#i-copy"/></svg><h3>프로젝트마다 새로 만드는 양식</h3><p>표지, 버전 이력, 화면 목록, 공통 정책, 테스트 케이스 양식을 매번 다시 만들고, 작성자마다 깊이가 달라집니다.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="how">
+    <h2 id="how">네 가지 문서를 ID로 잇습니다</h2>
+    <p class="sub">기획자가 해 오던 요구사항 추적표(RTM)를 화면 상태까지 넓힌 구조입니다. 번호만 이어 두면 누락이 표 한 장에서 드러납니다.</p>
+    <div class="flow">
+      <div class="step"><div class="id">REQ-001</div><h3>요구사항</h3><p>우선순위(MoSCoW)와 검증 가능한 인수기준</p></div>
+      <div class="step"><div class="id">POL-001</div><h3>공통 정책</h3><p>로딩, 오류, 권한, 세션 만료를 한 번만 정의</p></div>
+      <div class="step"><div class="id">PT_A01_01</div><h3>화면 설계</h3><p>화면 유형별 필수 상태를 빠짐없이 정의</p></div>
+      <div class="step"><div class="id">TC_PT_A01_01_001</div><h3>테스트</h3><p>요구사항, 화면, 상태를 함께 가리키는 케이스</p></div>
+    </div>
+    <div class="check">점검 기준: 화면에 연결되지 않은 요구사항, 화면 유형의 필수 상태 누락, 공통 필수 상태 누락, 테스트 없는 Must 요구사항, 없는 ID 참조.</div>
+  </section>
+
+  <section id="inside" aria-labelledby="inside-h">
+    <h2 id="inside-h">키트 구성</h2>
+    <p class="sub">파워포인트와 엑셀만 있으면 바로 쓸 수 있습니다. Pro에는 문서를 쓰면 PPT와 엑셀이 자동으로 만들어지는 자동화 팩이 더해집니다.</p>
+    <div class="items">
+      <div class="item"><svg class="icon"><use href="#i-slide"/></svg><div><strong>화면설계서 템플릿 (PPT)</strong><span>표지, 버전 이력, 개요, 화면 목록, 공통 정책, 공통 컴포넌트, 화면 장표, 상태 정의, 요구사항 추적. 16:9, 본문 9pt, 흑백 기반이라 회사 양식과 섞기 쉽습니다.</span></div></div>
+      <div class="item"><svg class="icon"><use href="#i-slide"/></svg><div><strong>화면설계서 완성 예시 (PPT, 15장)</strong><span>가상 업무 "거래처 관리"를 끝까지 채운 문서. 장표마다 어느 깊이까지 쓰는지 기준이 됩니다.</span></div></div>
+      <div class="item"><svg class="icon"><use href="#i-sheet"/></svg><div><strong>테스트 케이스 템플릿과 예시 (Excel)</strong><span>표지, 화면목록, TC, 요약, RTM 시트. 실행결과를 고르면 요약의 진행률이 자동으로 계산됩니다.</span></div></div>
+      <div class="item"><svg class="icon"><use href="#i-list"/></svg><div><strong>화면 상태 체크리스트 (Excel)</strong><span>화면 유형 6종, 상태 46개(필수 28). 우리 프로젝트 정의와 점검 결과를 바로 적을 수 있습니다.</span></div></div>
+      <div class="item"><svg class="icon"><use href="#i-book"/></svg><div><strong>사용 가이드 (PDF)와 컨셉 제안서 가이드</strong><span>작성 순서, 자주 빠지는 상태 10가지, 리뉴얼 컨셉 제안서 장표 구성과 메시지형 제목 작성법.</span></div></div>
+      <div class="item"><svg class="icon"><use href="#i-bolt"/></svg><div><strong>AI 자동화 팩 <span class="tag">Pro</span></strong><span>마크다운 템플릿, 상태 카탈로그, 점검 도구, 화면설계서 PPT·테스트 케이스 엑셀 자동 생성, Claude Code 작업 규칙.</span></div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="gallery-h">
+    <h2 id="gallery-h">실제 장표 미리보기</h2>
+    <p class="sub">모두 키트에 들어 있는 "거래처 관리" 예시에서 자동으로 만든 화면입니다. 회사, 업무, 수치는 가상입니다.</p>
+    <div class="tabs" role="tablist" aria-label="장표 미리보기">
+      <button role="tab" aria-selected="true" data-i="0">화면 장표</button>
+      <button role="tab" aria-selected="false" data-i="1">상태 정의</button>
+      <button role="tab" aria-selected="false" data-i="2">화면 목록</button>
+      <button role="tab" aria-selected="false" data-i="3">공통 정책</button>
+      <button role="tab" aria-selected="false" data-i="4">요구사항 추적</button>
+      <button role="tab" aria-selected="false" data-i="5">테스트 케이스</button>
+    </div>
+    <div class="panel shot" role="tabpanel">
+      <figure><img id="gImg" src="img/screen.jpg" alt="화면 장표" loading="lazy"></figure>
+    </div>
+    <p class="panel"><figcaption id="gCap">화면 유형에 맞는 와이어프레임과 번호 설명. 관련 요구사항과 테스트 수가 함께 표시됩니다.</figcaption></p>
+  </section>
+
+  <section aria-labelledby="plan-h">
+    <h2 id="plan-h">기본과 Pro</h2>
+    <p class="sub">오피스 파일로 바로 쓰려면 기본, 문서 작성과 산출물 생성을 자동화하려면 Pro를 고르세요.</p>
+    <table>
+      <thead><tr><th>구성</th><th class="plan c">기본<span class="price">가격 공개 예정</span></th><th class="plan c">Pro<span class="price">가격 공개 예정</span></th></tr></thead>
+      <tbody>
+        <tr><td>화면설계서 템플릿과 완성 예시 (PPT)</td><td class="c"><svg class="yes"><use href="#i-check"/></svg></td><td class="c"><svg class="yes"><use href="#i-check"/></svg></td></tr>
+        <tr><td>테스트 케이스 템플릿과 예시 (Excel)</td><td class="c"><svg class="yes"><use href="#i-check"/></svg></td><td class="c"><svg class="yes"><use href="#i-check"/></svg></td></tr>
+        <tr><td>화면 상태 체크리스트 46개 (Excel)</td><td class="c"><svg class="yes"><use href="#i-check"/></svg></td><td class="c"><svg class="yes"><use href="#i-check"/></svg></td></tr>
+        <tr><td>사용 가이드, 컨셉 제안서 가이드</td><td class="c"><svg class="yes"><use href="#i-check"/></svg></td><td class="c"><svg class="yes"><use href="#i-check"/></svg></td></tr>
+        <tr><td>추적 점검 도구 (누락 자동 검출, 요구사항 추적표 생성)</td><td class="c no">-</td><td class="c"><svg class="yes"><use href="#i-check"/></svg></td></tr>
+        <tr><td>화면설계서 PPT·테스트 케이스 엑셀 자동 생성</td><td class="c no">-</td><td class="c"><svg class="yes"><use href="#i-check"/></svg></td></tr>
+        <tr><td>Claude Code 작업 규칙과 화면설계 스킬</td><td class="c no">-</td><td class="c"><svg class="yes"><use href="#i-check"/></svg></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="who-h">
+    <h2 id="who-h">이런 분께 맞습니다</h2>
+    <div class="who">
+      <div class="card"><h3>서비스 기획자</h3><p>예외 상태까지 정의된 설계서로 개발 막바지 질문을 줄이고 싶은 분</p></div>
+      <div class="card"><h3>PM·PL</h3><p>요구사항 반영과 테스트 준비 상태를 표 한 장으로 보고 싶은 분</p></div>
+      <div class="card"><h3>UI/UX 디자이너</h3><p>디자인 전에 화면 목록과 상태를 정리해 둘 기준이 필요한 분</p></div>
+      <div class="card"><h3>외주·1인 개발</h3><p>고객에게 내놓을 수 있는 수준의 설계 문서를 빠르게 갖추려는 분</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h">자주 묻는 질문</h2>
+    <details><summary>회사 양식이 따로 있는데 섞어 써도 되나요?</summary><p>네. 흑백 기반에 본문 9pt로 만들어 어느 회사 양식에도 장표를 옮겨 붙이기 쉽습니다. 상태 체크리스트와 테스트 케이스 양식만 따로 써도 됩니다.</p></details>
+    <details><summary>어떤 프로그램이 필요한가요?</summary><p>기본은 파워포인트와 엑셀(또는 호환 프로그램)이면 됩니다. Pro의 자동화 기능은 Python 3이 필요하고, Claude Code가 있으면 문서 작성까지 맡길 수 있습니다.</p></details>
+    <details><summary>Pro는 코딩을 할 줄 알아야 하나요?</summary><p>아니요. 명령 한 줄을 실행하는 정도입니다. 가이드에 순서대로 적어 두었습니다.</p></details>
+    <details><summary>예시에 나온 회사와 데이터는 실제인가요?</summary><p>모두 가상입니다. 실제 프로젝트 문서의 내용은 들어 있지 않습니다.</p></details>
+    <details><summary>팀원과 함께 써도 되나요? 재판매는요?</summary><p>구매자 본인과 소속 회사 업무에는 자유롭게 쓸 수 있습니다. 키트 파일 자체를 재판매하거나 다시 배포하는 것은 허용하지 않습니다.</p></details>
+  </section>
+
+  <section class="final">
+    <h2>출시 준비 중입니다</h2>
+    <p>그동안 무료 체크리스트로 화면 상태 점검 기준을 먼저 확인해 보세요.</p>
+    <div class="ctas" style="justify-content:center;margin-top:20px">
+      <a class="btn primary" href="../">무료 체크리스트 열기 <svg class="icon" style="color:inherit"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">uxlab-studio · B2B 화면설계 키트 v1.0 · 예시의 회사, 업무, 수치는 모두 가상입니다.</div></footer>
+
+<script>
+const G = [
+  ["img/screen.jpg","화면 장표","화면 유형에 맞는 와이어프레임과 번호 설명. 관련 요구사항과 테스트 수가 함께 표시됩니다."],
+  ["img/states.jpg","상태 정의","화면 유형의 필수·권장 상태를 한 장에. 해당 없는 상태는 사유를 남깁니다."],
+  ["img/screen-list.jpg","화면 목록","Depth, 화면ID, 유형, 관련 요구사항을 한눈에."],
+  ["img/policy.jpg","공통 정책","로딩, 오류, 권한, 세션 만료 등 모든 화면에 적용되는 상태를 한 번만 정의합니다."],
+  ["img/rtm.jpg","요구사항 추적","요구사항마다 연결된 화면과 테스트 수, 추적 상태를 자동으로 정리합니다."],
+  ["img/tc.jpg","테스트 케이스","TC_화면ID_### 체계. 사전조건, 절차, 예상결과, 실행결과 선택 목록까지."]
+];
+const tabs = document.querySelectorAll('.tabs [role="tab"]');
+tabs.forEach(t => t.addEventListener("click", () => {
+  const g = G[+t.dataset.i];
+  tabs.forEach(x => x.setAttribute("aria-selected", x === t ? "true" : "false"));
+  const img = document.getElementById("gImg");
+  img.src = g[0]; img.alt = g[1];
+  document.getElementById("gCap").textContent = g[2];
+}));
+</script>
+</body>
+</html>
