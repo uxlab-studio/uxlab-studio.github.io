@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B2B 화면 상태 체크리스트</title>
+<meta name="description" content="B2B 업무시스템 화면에서 빠뜨리기 쉬운 상태(빈 화면, 오류, 권한, 대량 처리)를 화면 유형별로 점검하는 기획자용 체크리스트">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="uxlab-studio">
+<meta property="og:title" content="B2B 화면 상태 체크리스트">
+<meta property="og:description" content="빈 화면, 오류, 권한, 일괄 처리, 수정 충돌까지. B2B 화면설계에서 빠뜨리기 쉬운 상태 46가지를 화면 유형별로 점검하세요.">
+<meta property="og:url" content="https://uxlab-studio.github.io/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://uxlab-studio.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a1a1a'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --primary:#1a1a1a; --secondary:#6b6b6b; --tertiary:#9a9a9a;
+  --point:#2f4fbf; --line:#e2e2e2; --surface:#f6f6f6; --bg:#ffffff;
+  --radius:8px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --primary:#ececec; --secondary:#a8a8a8; --tertiary:#7a7a7a;
+    --point:#8fa6f5; --line:#333333; --surface:#1d1d1d; --bg:#121212;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--primary);
+  font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo",sans-serif;font-size:14px;line-height:1.6;word-break:keep-all}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header.hero{padding:48px 0 28px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--secondary)}
+h1{font-size:28px;line-height:1.35;margin:8px 0 12px;font-weight:700}
+.hero p{margin:0;color:var(--secondary);max-width:640px}
+.layout{display:grid;grid-template-columns:260px 1fr;gap:32px;padding:28px 0 48px}
+aside h2,main h2{font-size:13px;color:var(--secondary);font-weight:600;margin:0 0 12px}
+.types{display:flex;flex-direction:column;gap:8px}
+.type{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--line);border-radius:var(--radius);cursor:pointer;background:var(--bg)}
+.type input{margin:3px 0 0;accent-color:var(--point)}
+.type strong{display:block;font-size:14px}
+.type span{display:block;font-size:12px;color:var(--secondary)}
+.type.on{border-color:var(--primary)}
+.type.fixed{cursor:default;background:var(--surface)}
+.progress{margin-top:20px;padding:14px;background:var(--surface);border-radius:var(--radius)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:8px 0 6px}
+.bar i{display:block;height:100%;width:0;background:var(--primary);transition:width .2s}
+.progress small{font-size:12px;color:var(--secondary)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button{font:inherit;font-size:13px;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid var(--line);
+  border-radius:var(--radius);background:var(--bg);color:var(--primary);cursor:pointer}
+button:hover{border-color:var(--primary)}
+button:focus-visible,.type:focus-within{outline:2px solid var(--point);outline-offset:2px}
+.icon{width:16px;height:16px;flex:none}
+.filter{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.filter button[aria-pressed="true"]{background:var(--primary);color:var(--bg);border-color:var(--primary)}
+section.group{margin-bottom:28px}
+section.group h3{font-size:16px;margin:0 0 4px;display:flex;align-items:baseline;gap:8px}
+section.group h3 small{font-size:12px;color:var(--secondary);font-weight:400}
+section.group > p{margin:0 0 10px;font-size:12px;color:var(--secondary)}
+ul.items{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+ul.items li{border-bottom:1px solid var(--line)}
+ul.items label{display:grid;grid-template-columns:20px 1fr auto;gap:10px;padding:12px 4px;cursor:pointer}
+ul.items input{margin:3px 0 0;accent-color:var(--primary)}
+.it-title{font-weight:600}
+.it-desc{display:block;font-size:13px;color:var(--secondary);margin-top:2px}
+.tag{font-size:12px;padding:1px 8px;border:1px solid var(--line);border-radius:10px;color:var(--secondary);height:fit-content;white-space:nowrap}
+.tag.must{border-color:var(--primary);color:var(--primary)}
+li.done .it-title,li.done .it-desc{color:var(--tertiary);text-decoration:line-through}
+.kit{margin:8px 0 56px;padding:24px;border:1px solid var(--primary);border-radius:var(--radius);display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+.kit h2{font-size:18px;margin:0 0 6px}
+.kit p{margin:0;color:var(--secondary);font-size:13px}
+.kit ul{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--secondary)}
+.kit .soon{font-size:12px;padding:6px 12px;border:1px solid var(--line);border-radius:var(--radius);color:var(--secondary)}
+footer{border-top:1px solid var(--line);padding:20px 0 32px;font-size:12px;color:var(--secondary)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--primary);color:var(--bg);
+  padding:8px 14px;border-radius:var(--radius);font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+@media (max-width:760px){
+  .layout{grid-template-columns:1fr;gap:20px}
+  h1{font-size:22px}
+  .kit{grid-template-columns:1fr}
+  .types{display:grid;grid-template-columns:1fr 1fr}
+  .type{padding:10px}
+}
+@media print{
+  header.hero p,aside,.filter,.kit,footer,.toast{display:none}
+  .layout{display:block;padding:0}
+  ul.items label{padding:6px 0}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H11" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-print" viewBox="0 0 16 16"><path d="M4 6V2h8v4M4 12H2.5V7h11v5H12" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="4" y="10" width="8" height="4" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 16 16"><path d="M3 8a5 5 0 1 0 1.5-3.5M3 2.5V5h2.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">B2B UX CHECKLIST</div>
+    <h1>B2B 화면 상태 체크리스트</h1>
+    <p>목록, 상세, 등록 폼, 대시보드, 결재 화면에서 기획서에 빠지기 쉬운 상태를 화면 유형별로 점검합니다. 화면 유형을 고르면 정의해야 할 상태 목록이 만들어지고, 마크다운으로 복사해 기획서에 붙일 수 있습니다.</p>
+  </header>
+
+  <div class="layout">
+    <aside>
+      <h2>화면 유형</h2>
+      <div class="types" id="types"></div>
+      <div class="progress" aria-live="polite">
+        <strong id="pText">0 / 0 점검</strong>
+        <div class="bar"><i id="pBar"></i></div>
+        <small id="pMust">필수 0개 남음</small>
+      </div>
+      <div class="tools">
+        <button id="copyBtn" type="button"><svg class="icon"><use href="#i-copy"/></svg>마크다운 복사</button>
+        <button id="printBtn" type="button"><svg class="icon"><use href="#i-print"/></svg>인쇄</button>
+        <button id="resetBtn" type="button"><svg class="icon"><use href="#i-reset"/></svg>초기화</button>
+      </div>
+    </aside>
+
+    <main>
+      <h2>점검 목록</h2>
+      <div class="filter" role="group" aria-label="보기 필터">
+        <button type="button" data-f="all" aria-pressed="true">전체</button>
+        <button type="button" data-f="must" aria-pressed="false">필수만</button>
+        <button type="button" data-f="open" aria-pressed="false">남은 항목</button>
+      </div>
+      <div id="list"></div>
+    </main>
+  </div>
+
+  <div class="kit">
+    <div>
+      <h2>B2B 어드민 화면설계 키트</h2>
+      <p>25년 차 UI/UX 기획자가 실무에서 쓰는 화면설계서 템플릿을 정리하고 있습니다.</p>
+      <ul>
+        <li>목록·상세·등록·대시보드 공통 화면설계서 템플릿</li>
+        <li>컴포넌트 명세와 공통 정책 문서 샘플</li>
+        <li>이 체크리스트의 전체 상태 정의 예시 문구</li>
+      </ul>
+    </div>
+    <span class="soon">출시 준비 중</span>
+  </div>
+
+  <footer>B2B 화면 상태 체크리스트 · uxlab-studio · 점검 기록은 이 브라우저에만 저장되며 서버로 전송되지 않습니다.</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const TYPES = [
+  {id:"common", name:"공통", desc:"모든 화면에 적용", fixed:true},
+  {id:"list", name:"목록·조회", desc:"검색, 필터, 테이블, 일괄 처리"},
+  {id:"detail", name:"상세", desc:"단건 조회, 상태별 버튼, 이력"},
+  {id:"form", name:"등록·수정 폼", desc:"입력 검증, 첨부, 저장"},
+  {id:"dash", name:"대시보드", desc:"지표, 위젯, 기간 선택"},
+  {id:"flow", name:"결재·워크플로", desc:"상태 전이, 승인과 반려"}
+];
+// [id, type, 필수 여부, 상태, 정의할 것]
+const ITEMS = [
+  ["c1","common",1,"초기 로딩","스켈레톤, 스피너 중 무엇을 쓰는지, 로딩이 3초 이상 길어질 때 안내 문구"],
+  ["c2","common",1,"서버·네트워크 오류","오류 메시지 문구, 재시도 버튼, 입력 중이던 데이터 보존 여부"],
+  ["c3","common",1,"조회 권한 없음","메뉴 자체를 숨길지, 진입 후 안내할지, 권한 요청 경로"],
+  ["c4","common",1,"기능 일부 권한 없음","버튼 숨김과 비활성 중 기준, 비활성일 때 사유 툴팁"],
+  ["c5","common",1,"세션 만료","만료 전 경고 시점, 만료 후 재로그인하면 원래 화면으로 돌아오는지"],
+  ["c6","common",0,"긴 텍스트·다국어","말줄임 위치, 전체 보기 방법, 영문 등 길어지는 언어에서의 레이아웃"],
+  ["c7","common",0,"브라우저 뒤로 가기·새로고침","입력 중 이탈 경고, 새로고침 후 화면 상태 복원 범위"],
+  ["c8","common",0,"동시 사용자","다른 사람이 같은 데이터를 바꿨을 때 알림과 화면 갱신 방식"],
+
+  ["l1","list",1,"데이터 없음 (최초)","아직 등록된 데이터가 없을 때 안내 문구와 첫 등록 버튼"],
+  ["l2","list",1,"검색·필터 결과 없음","최초 빈 상태와 구분되는 문구, 조건 초기화 버튼"],
+  ["l3","list",1,"페이지 이동 후 조건 유지","상세에 다녀오거나 뒤로 가기 했을 때 검색 조건, 정렬, 페이지, 스크롤 유지"],
+  ["l4","list",1,"전체 선택 범위","현재 페이지만인지 검색 결과 전체인지, 선택 개수 표시 방식"],
+  ["l5","list",1,"일괄 처리 부분 실패","100건 중 3건 실패할 때 결과 안내, 실패 건만 다시 처리하는 방법"],
+  ["l6","list",1,"엑셀 다운로드 대량 데이터","건수 제한, 비동기 생성과 완료 알림, 개인정보 마스킹과 다운로드 이력"],
+  ["l7","list",0,"정렬 기본값","기본 정렬 기준과 동일 값일 때 2차 정렬 기준"],
+  ["l8","list",0,"컬럼 설정 저장","컬럼 순서, 너비, 숨김을 사용자별로 저장하는지"],
+  ["l9","list",0,"목록 자동 갱신","새 데이터가 들어올 때 자동 반영인지 새로고침 안내인지, 선택 상태 유지"],
+  ["l10","list",0,"페이지네이션 방식","페이지 번호, 더보기, 무한 스크롤 중 선택 기준과 페이지당 건수 옵션"],
+
+  ["d1","detail",1,"없는·삭제된 데이터","삭제되었거나 잘못된 주소로 들어왔을 때 안내와 목록으로 돌아가기"],
+  ["d2","detail",1,"상태별 버튼 노출","데이터 상태(임시저장, 승인 대기, 완료 등)마다 보이는 버튼과 숨는 버튼 표"],
+  ["d3","detail",1,"변경 이력","누가, 언제, 무엇을 바꿨는지 표시 범위와 보존 기간"],
+  ["d4","detail",0,"연관 데이터 링크","연결된 다른 데이터로 이동할 때 그 데이터의 조회 권한이 없는 경우"],
+  ["d5","detail",0,"이전·다음 이동","목록 순서대로 이전·다음 건으로 이동할 수 있는지"],
+  ["d6","detail",0,"민감 정보 표시","마스킹 기본값, 전체 보기 권한, 조회 기록 남김 여부"],
+
+  ["f1","form",1,"필수값 검증 시점","입력 중, 포커스 이동 시, 저장 시 중 언제 오류를 보여 주는지"],
+  ["f2","form",1,"서버 검증 오류","중복 코드 등 서버에서 걸린 오류를 어느 필드에 어떻게 표시하는지"],
+  ["f3","form",1,"중복 제출 방지","저장 버튼 연타, 저장 중 버튼 상태와 처리 중 표시"],
+  ["f4","form",1,"작성 중 이탈","저장하지 않고 나갈 때 경고 문구와 예외(변경 없음)"],
+  ["f5","form",1,"첨부파일","허용 형식, 용량 제한, 업로드 실패와 재시도, 여러 파일 순서"],
+  ["f6","form",1,"수정 충돌","편집하는 동안 다른 사람이 먼저 저장했을 때 덮어쓰기 방지 방식"],
+  ["f7","form",0,"임시저장","자동 임시저장 주기, 임시저장 목록, 불러오기"],
+  ["f8","form",0,"숫자·금액·날짜 형식","천 단위 구분, 소수점, 통화, 날짜 범위(종료일이 시작일보다 앞설 때)"],
+  ["f9","form",0,"기본값과 연동 필드","선택값에 따라 다른 필드가 바뀌거나 초기화되는 규칙"],
+  ["f10","form",0,"저장 후 이동","저장 후 상세로 갈지, 목록으로 갈지, 연속 등록할지"],
+
+  ["b1","dash",1,"데이터 기준 시각","집계 기준 시각과 갱신 주기 표시, 실시간이 아닌 지표 구분"],
+  ["b2","dash",1,"위젯별 오류","위젯 하나가 실패해도 나머지는 보이게, 실패 위젯 재시도"],
+  ["b3","dash",1,"0과 데이터 없음 구분","값이 0인 경우와 집계할 데이터가 없는 경우의 표시 차이"],
+  ["b4","dash",1,"권한별 위젯","역할에 따라 보이는 지표와 숨는 지표"],
+  ["b5","dash",0,"기간 선택","기본 기간, 비교 기간, 최대 조회 기간 제한"],
+  ["b6","dash",0,"지표 상세 이동","지표를 눌렀을 때 같은 조건이 걸린 목록으로 이동하는지"],
+
+  ["w1","flow",1,"상태 전이 표","가능한 상태와 상태 사이 이동 조건, 되돌릴 수 없는 단계"],
+  ["w2","flow",1,"반려","반려 사유 필수 여부, 반려 후 수정과 재상신 흐름"],
+  ["w3","flow",1,"회수","상신자가 승인 전에 회수할 수 있는 시점"],
+  ["w4","flow",1,"알림","단계마다 누구에게 어떤 채널(메일, 메신저, 시스템)로 알리는지"],
+  ["w5","flow",0,"대결·위임","결재자 부재 시 대결자 지정과 기록"],
+  ["w6","flow",0,"처리 지연","기한 초과 시 표시와 독촉 알림 규칙"]
+];
+
+const store = {
+  get(k,d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+let selected = new Set(store.get("b2bcl.types", ["common","list","form"]));
+selected.add("common");
+let done = new Set(store.get("b2bcl.done", []));
+let filter = "all";
+
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+
+function renderTypes(){
+  $("#types").innerHTML = TYPES.map(t => `
+    <label class="type ${selected.has(t.id)?"on":""} ${t.fixed?"fixed":""}">
+      <input type="checkbox" value="${t.id}" ${selected.has(t.id)?"checked":""} ${t.fixed?"disabled":""}>
+      <div><strong>${t.name}</strong><span>${t.desc}</span></div>
+    </label>`).join("");
+  $("#types").querySelectorAll("input:not([disabled])").forEach(i => i.addEventListener("change", e => {
+    e.target.checked ? selected.add(e.target.value) : selected.delete(e.target.value);
+    store.set("b2bcl.types", [...selected]); renderTypes(); renderList();
+  }));
+}
+
+function visibleItems(){ return ITEMS.filter(i => selected.has(i[1])); }
+
+function renderList(){
+  const items = visibleItems();
+  let html = "";
+  TYPES.filter(t => selected.has(t.id)).forEach(t => {
+    let rows = items.filter(i => i[1] === t.id);
+    if (filter === "must") rows = rows.filter(i => i[2]);
+    if (filter === "open") rows = rows.filter(i => !done.has(i[0]));
+    if (!rows.length) return;
+    const total = items.filter(i => i[1] === t.id).length;
+    const fin = items.filter(i => i[1] === t.id && done.has(i[0])).length;
+    html += `<section class="group"><h3>${t.name}<small>${fin} / ${total}</small></h3><p>${t.desc}</p><ul class="items">` +
+      rows.map(i => `<li class="${done.has(i[0])?"done":""}"><label>
+        <input type="checkbox" data-id="${i[0]}" ${done.has(i[0])?"checked":""}>
+        <span><span class="it-title">${esc(i[3])}</span><span class="it-desc">${esc(i[4])}</span></span>
+        <span class="tag ${i[2]?"must":""}">${i[2]?"필수":"권장"}</span></label></li>`).join("") + `</ul></section>`;
+  });
+  $("#list").innerHTML = html || `<p style="color:var(--secondary)">${filter==="open" ? "남은 항목이 없습니다. 모든 상태를 점검했습니다." : "표시할 항목이 없습니다."}</p>`;
+  $("#list").querySelectorAll("input[data-id]").forEach(c => c.addEventListener("change", e => {
+    e.target.checked ? done.add(e.target.dataset.id) : done.delete(e.target.dataset.id);
+    store.set("b2bcl.done", [...done]); renderList();
+  }));
+  const fin = items.filter(i => done.has(i[0])).length;
+  const mustLeft = items.filter(i => i[2] && !done.has(i[0])).length;
+  $("#pText").textContent = `${fin} / ${items.length} 점검`;
+  $("#pBar").style.width = items.length ? (fin / items.length * 100) + "%" : "0";
+  $("#pMust").textContent = mustLeft ? `필수 ${mustLeft}개 남음` : "필수 항목 모두 점검 완료";
+}
+
+function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1800); }
+
+function toMarkdown(){
+  const items = visibleItems();
+  let md = "## 화면 상태 정의 체크리스트\n";
+  TYPES.filter(t => selected.has(t.id)).forEach(t => {
+    md += `\n### ${t.name}\n`;
+    items.filter(i => i[1] === t.id).forEach(i => {
+      md += `- [${done.has(i[0])?"x":" "}] ${i[3]}${i[2]?" (필수)":""}: ${i[4]}\n`;
+    });
+  });
+  return md;
+}
+
+$("#copyBtn").addEventListener("click", async () => {
+  const md = toMarkdown();
+  try { await navigator.clipboard.writeText(md); toast("마크다운을 복사했습니다"); }
+  catch(e){
+    const ta = document.createElement("textarea"); ta.value = md; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast("마크다운을 복사했습니다"); } catch(_) { toast("복사하지 못했습니다"); }
+    ta.remove();
+  }
+});
+$("#printBtn").addEventListener("click", () => window.print());
+$("#resetBtn").addEventListener("click", () => {
+  if (!confirm("점검 표시를 모두 지울까요?")) return;
+  done.clear(); store.set("b2bcl.done", []); renderList(); toast("초기화했습니다");
+});
+document.querySelectorAll(".filter button").forEach(b => b.addEventListener("click", () => {
+  filter = b.dataset.f;
+  document.querySelectorAll(".filter button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  renderList();
+}));
+
+renderTypes(); renderList();
+</script>
+</body>
+</html>
